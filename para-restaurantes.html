@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f2a3d">
+<meta name="description" content="App de delivery dos restaurantes da Zona Sul, sem comissão por pedido. A partir de R$ 69,90 por mês.">
+<meta property="og:title" content="Pede Sul para Restaurantes">
+<meta property="og:description" content="App de delivery dos restaurantes da Zona Sul, sem comissão por pedido. A partir de R$ 69,90 por mês.">
+<meta property="og:image" content="https://rmd-pedesul.github.io/videos/pedesul_video1_capa.jpg">
+<meta property="og:url" content="https://rmd-pedesul.github.io/para-restaurantes.html">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/marca/icone_32.png"><link rel="apple-touch-icon" href="assets/marca/icone_180.png">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Pede Sul para Restaurantes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: página de venda no visual do Pede Sul (noite azul da orla, coral do pôr do sol). Faixas largas de fundo, conteúdo em 1040px; calculadora no centro da página. Visual escuro fixo, por escolha da marca. */
+:root {
+  --noite: #0c1c27; --noite-2: #0f2a3d; --cartao: #12293a; --linha: #22394a;
+  --areia: #f3eee7; --areia-2: #a7b3bb; --coral: #f2552c; --coral-2: #ff7a55; --sol: #ffb627; --mar: #0e7c86; --mar-claro: #3fc1cc; --ok: #4ccf7e;
+  --f-titulo: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-texto: "Inter", "Segoe UI", system-ui, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--noite); color: var(--areia); font-family: var(--f-texto); font-size: 16px; line-height: 1.6; }
+.faixa { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 56px; }
+.faixa > div { max-width: 1040px; margin: 0 auto; display: grid; gap: 22px; min-width: 0; }
+.faixa.alt { background: var(--noite-2); }
+h1, h2, h3 { font-family: var(--f-titulo); line-height: 1.1; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(36px, 7vw, 64px); font-weight: 800; letter-spacing: -.01em; }
+h2 { font-size: clamp(27px, 4.5vw, 40px); font-weight: 800; }
+h3 { font-size: 20px; font-weight: 600; }
+p { margin: 0; max-width: 62ch; }
+.eti { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; color: var(--sol); }
+.fraco { color: var(--areia-2); }
+.topo { margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 40px);
+  background: radial-gradient(120% 90% at 85% 0%, #3a2a2a 0%, transparent 55%), linear-gradient(180deg, var(--noite-2), var(--noite)); }
+.marca { display: flex; align-items: center; gap: 10px; font-family: var(--f-titulo); font-weight: 800; font-size: 22px; }
+.marca i { width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(140deg, var(--sol), var(--coral)); display: inline-block; }
+.marca span { color: var(--coral-2); }
+.zero { color: var(--sol); }
+.botoes { display: flex; flex-wrap: wrap; gap: 12px; }
+.bt { display: inline-block; font-weight: 700; text-decoration: none; border-radius: 12px; padding: 14px 20px; font-size: 16px; }
+.bt.cheio { background: var(--coral); color: #fff; }
+.bt.borda { border: 2px solid var(--linha); color: var(--areia); }
+.bt:focus-visible { outline: 3px solid var(--sol); outline-offset: 2px; }
+.numeros { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.num { border-top: 3px solid var(--coral); padding-top: 12px; display: grid; gap: 2px; }
+.num b { font-family: var(--f-titulo); font-size: 34px; font-variant-numeric: tabular-nums; }
+/* calculadora */
+.calc { background: var(--cartao); border: 1px solid var(--linha); border-radius: 20px; padding: clamp(18px, 4vw, 32px); display: grid; gap: 20px; }
+.calc label { font-weight: 600; display: grid; gap: 10px; }
+.calc output.fat { font-family: var(--f-titulo); font-size: 36px; font-weight: 800; color: var(--sol); font-variant-numeric: tabular-nums; }
+input[type=range] { width: 100%; accent-color: var(--coral); height: 32px; }
+.compara { display: grid; gap: 12px; }
+.linha-c { display: grid; grid-template-columns: minmax(110px, 170px) 1fr minmax(96px, auto); gap: 12px; align-items: center; }
+.linha-c .nome { font-weight: 600; font-size: 15px; }
+.barra { height: 18px; border-radius: 9px; background: var(--noite); overflow: hidden; }
+.barra span { display: block; height: 100%; border-radius: 9px; background: var(--areia-2); transition: width .3s; }
+.linha-c.nos .barra span { background: var(--ok); }
+.linha-c .v { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
+.economia { border-radius: 14px; background: #12321f; border: 1px solid var(--ok); padding: 16px; display: grid; gap: 4px; }
+.economia b { font-family: var(--f-titulo); font-size: clamp(28px, 6vw, 42px); color: var(--ok); font-variant-numeric: tabular-nums; }
+.miudo { font-size: 13px; color: var(--areia-2); }
+/* vantagens */
+.vant { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 22px 28px; }
+.vant div { display: grid; gap: 6px; align-content: start; }
+.vant h3 { color: var(--areia); }
+.vant h3::before { content: ""; display: block; width: 28px; height: 4px; border-radius: 2px; background: var(--mar-claro); margin-bottom: 10px; }
+/* promoção */
+.promo { border-radius: 20px; padding: clamp(18px, 4vw, 32px); background: linear-gradient(135deg, var(--coral), #c33a17); color: #fff; display: grid; gap: 12px; }
+.promo .preco { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: baseline; }
+.promo s { opacity: .75; }
+.promo b.grande { font-family: var(--f-titulo); font-size: clamp(36px, 7vw, 56px); font-weight: 800; }
+/* planos */
+.planos { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+.plano { background: var(--cartao); border: 1px solid var(--linha); border-radius: 16px; padding: 20px; display: grid; gap: 10px; align-content: start; }
+.plano.dest { border: 2px solid var(--sol); }
+.plano .p { font-family: var(--f-titulo); font-size: 32px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.plano .p small { font-size: 15px; color: var(--areia-2); font-weight: 600; }
+.plano ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 15px; }
+.selo { justify-self: start; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 99px; background: var(--sol); color: var(--noite); }
+.quadro { overflow-x: auto; border: 1px solid var(--linha); border-radius: 16px; }
+table { border-collapse: collapse; width: 100%; min-width: 600px; font-size: 15px; }
+th, td { padding: 12px 14px; border-bottom: 1px solid var(--linha); text-align: left; vertical-align: top; }
+th { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--areia-2); background: var(--noite); }
+td.nos { background: #10333a; font-weight: 600; }
+tr:last-child td { border-bottom: 0; }
+.demo { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.demo a { background: var(--cartao); border: 1px solid var(--linha); border-radius: 14px; padding: 16px; color: var(--areia); text-decoration: none; display: grid; gap: 2px; }
+.demo a b { color: var(--mar-claro); }
+.demo a:focus-visible, .demo a:hover { border-color: var(--mar-claro); outline: none; }
+.contato { display: grid; gap: 14px; justify-items: start; }
+.fone { font-family: var(--f-titulo); font-size: clamp(28px, 6vw, 40px); font-weight: 800; user-select: all; }
+footer { padding-block: 28px; text-align: center; color: var(--areia-2); font-size: 13px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+@media (max-width: 520px) { .linha-c { grid-template-columns: 1fr auto; } .linha-c .barra { grid-column: 1 / -1; grid-row: 2; } }
+@media (prefers-reduced-motion: reduce) { .barra span { transition: none; } }
+</style>
+</head>
+<body>
+<header class="faixa topo"><div>
+  <div class="marca"><i aria-hidden="true"></i>pede <span>sul</span></div>
+  <span class="eti">Para donos de restaurante · Aracaju</span>
+  <h1>Cada pedido 100% seu.<br><span class="zero">Zero</span> comissão.</h1>
+  <p class="fraco" style="font-size:19px">O Pede Sul é o app de delivery dos restaurantes da Zona Sul. Você paga um valor fixo por mês, a partir de R$ 69,90, e nunca uma porcentagem das suas vendas.</p>
+  <div class="botoes">
+    <a class="bt cheio" href="#conta">Fazer a conta da economia</a>
+    <a class="bt borda" href="https://rmd-pedesul.github.io/?demo=1">Ver o app funcionando</a>
+  </div>
+  <div class="numeros">
+    <div class="num"><b>0%</b><span class="fraco">de comissão por pedido</span></div>
+    <div class="num"><b>R$ 0</b><span class="fraco">de taxa da RMD no Pix: o dinheiro cai na sua conta</span></div>
+    <div class="num"><b>1 mês</b><span class="fraco">grátis para testar</span></div>
+  </div>
+</div></header>
+
+<section class="faixa" id="conta"><div>
+  <span class="eti">Faça a conta</span>
+  <h2>Quanto você deixaria de pagar por mês</h2>
+  <div class="calc">
+    <label for="fat">Quanto o seu delivery vende por mês
+      <output class="fat" id="fatTxt" for="fat">R$ 10.000</output>
+      <input type="range" id="fat" min="2000" max="60000" step="1000" value="10000">
+    </label>
+    <div class="compara" aria-live="polite">
+      <div class="linha-c"><span class="nome">iFood (loja entrega)</span><div class="barra"><span id="bIfood"></span></div><span class="v" id="vIfood"></span></div>
+      <div class="linha-c"><span class="nome">aiqfome</span><div class="barra"><span id="bAiq"></span></div><span class="v" id="vAiq"></span></div>
+      <div class="linha-c nos"><span class="nome">Pede Sul Entrega Total</span><div class="barra"><span id="bNos"></span></div><span class="v" id="vNos"></span></div>
+    </div>
+    <div class="economia"><span>Com o Pede Sul, em vez do iFood, você economiza</span><b id="eco"></b><span id="ecoAno"></span></div>
+    <p class="miudo">iFood Plano Básico: 12% por pedido + 3,2% no pagamento pelo app + R$ 110/mês. aiqfome: 14,99% + R$ 89,90/mês. Valores divulgados em 2026; cada plataforma pode mudar os dela. Pede Sul: plano Entrega Total, o mais completo, valor fixo.</p>
+  </div>
+</div></section>
+
+<section class="faixa alt"><div>
+  <span class="eti">Vantagens</span>
+  <h2>Tudo que o restaurante precisa, num sistema só</h2>
+  <div class="vant">
+    <div><h3>Cardápio com QR Code</h3><p class="fraco">Link e QR Code para a mesa, o balcão, o Instagram e o Status. Fotos, adicionais, promoção e "tem hoje / acabou".</p></div>
+    <div><h3>Entrega, retirada e mesa</h3><p class="fraco">O cliente escolhe. A taxa de entrega sai certa pelo bairro e o endereço vem pelo CEP.</p></div>
+    <div><h3>Painel com prazo</h3><p class="fraco">Cada pedido mostra quanto tempo falta. Nada se perde no meio das conversas do WhatsApp.</p></div>
+    <div><h3>Cozinha e comanda</h3><p class="fraco">Tablet da cozinha com a fila do que preparar e a comanda impressa.</p></div>
+    <div><h3>Entregador no celular</h3><p class="fraco">A entrega vai para o entregador que está online; ele aceita e vai pelo Google Maps ou Waze. Faltou motoboy? Chame um parceiro da RMD.</p></div>
+    <div><h3>Caixa, mesas e garçom</h3><p class="fraco">Abrir e fechar o caixa, venda no balcão, sangria e a conta da mesa.</p></div>
+    <div><h3>Seus clientes e relatórios</h3><p class="fraco">Cadastro pelo telefone, o que mais vende e quanto entrou no mês.</p></div>
+    <div><h3>Gente daqui</h3><p class="fraco">A RMD é de Aracaju. Cadastramos o seu cardápio e o suporte é pelo WhatsApp, com quem conhece a região.</p></div>
+  </div>
+</div></section>
+
+<section class="faixa"><div>
+  <div class="promo">
+    <span class="eti" style="color:#fff">Lançamento · só 5 vagas</span>
+    <h2>O plano mais completo pelo preço do mais simples</h2>
+    <div class="preco"><s>Entrega Total R$ 219,90</s><span>por <b>R$ 69,90/mês</b></span></div>
+    <div class="preco"><span>Nos 3 primeiros meses:</span><b class="grande">R$ 34,95</b><span>/mês</span></div>
+    <p>Para os 5 primeiros restaurantes que entrarem. A vaga é marcada pela ordem de inscrição.</p>
+  </div>
+</div></section>
+
+<section class="faixa alt" id="planos"><div>
+  <span class="eti">Planos</span>
+  <h2>Escolha o tamanho do seu restaurante</h2>
+  <div class="planos">
+    <div class="plano"><h3>Pague por Pedido</h3><div class="p">R$ 0,99 <small>por pedido</small></div><p class="fraco">Sem mensalidade. Nunca passa de R$ 139,90 no mês. Para quem está começando.</p></div>
+    <div class="plano"><h3>Sistema</h3><div class="p">R$ 69,90 <small>/mês</small></div><ul><li>Cardápio com QR Code e link</li><li>Entrega, retirada e mesa</li><li>Pix direto na sua conta</li><li>Post do dia para o Status</li></ul></div>
+    <div class="plano dest"><span class="selo">Mais escolhido</span><h3>Entrega Própria</h3><div class="p">R$ 139,90 <small>/mês</small></div><ul><li>Tudo do Sistema</li><li>Seus entregadores no celular</li><li>Tela da cozinha e comanda</li><li>Caixa completo</li></ul></div>
+    <div class="plano"><h3>Entrega Total</h3><div class="p">R$ 219,90 <small>/mês</small></div><ul><li>Tudo do Entrega Própria</li><li>Mesas e garçom</li><li>Clientes e relatórios</li><li>Motoboy parceiro da RMD (R$ 1,50 por chamado)</li><li>Cardápio cadastrado pela RMD</li></ul></div>
+    <div class="plano"><h3>Salão</h3><div class="p">R$ 59,90 <small>/mês</small></div><p class="fraco">Só a parte de dentro: caixa, balcão, cozinha e mesas, com pedido pelo QR da mesa. Sem entrega.</p></div>
+  </div>
+  <p class="fraco">Implantação: R$ 150, uma vez. Pagando o ano, você paga 10 meses e usa 12. Sem fidelidade no plano mensal.</p>
+</div></section>
+
+<section class="faixa"><div>
+  <span class="eti">Comparação</span>
+  <h2>Pede Sul ao lado dos aplicativos grandes</h2>
+  <div class="quadro"><table>
+    <thead><tr><th></th><th>Pede Sul</th><th>iFood (loja entrega)</th><th>aiqfome</th></tr></thead>
+    <tbody>
+      <tr><td>Comissão por pedido</td><td class="nos">Nenhuma</td><td>12%</td><td>14,99%</td></tr>
+      <tr><td>Taxa no pagamento online</td><td class="nos">Nenhuma da RMD (Pix direto)</td><td>3,2%</td><td>Conforme contrato</td></tr>
+      <tr><td>Mensalidade</td><td class="nos">R$ 69,90 a R$ 219,90 fixos</td><td>R$ 110</td><td>R$ 89,90</td></tr>
+      <tr><td>Caixa, mesas e cozinha</td><td class="nos">Incluídos</td><td>Sistema à parte</td><td>Sistema à parte</td></tr>
+      <tr><td>Quem atende você</td><td class="nos">RMD, aqui de Aracaju</td><td>Central nacional</td><td>Central nacional</td></tr>
+    </tbody>
+  </table></div>
+  <p class="miudo">Pode continuar no iFood se quiser: use o Pede Sul nos pedidos que chegam pelo seu QR Code, Instagram e clientes fiéis, que deixam de pagar comissão.</p>
+</div></section>
+
+<section class="faixa alt"><div>
+  <span class="eti">Veja funcionando</span>
+  <h2>Experimente agora, no seu celular</h2>
+  <p class="fraco">Demonstração com lojas e pedidos de exemplo. Pode mexer à vontade: nada vai para restaurante de verdade.</p>
+  <div class="demo">
+    <a href="https://rmd-pedesul.github.io/?demo=1"><b>Vitrine</b><span>Todas as lojas</span></a>
+    <a href="https://rmd-pedesul.github.io/loja.html?loja=aterrisse&amp;demo=1"><b>Cardápio do cliente</b><span>Como o cliente pede</span></a>
+    <a href="https://rmd-pedesul.github.io/painel.html?loja=aterrisse&amp;demo=1"><b>Painel da loja</b><span>Pedidos, caixa e mesas</span></a>
+    <a href="https://rmd-pedesul.github.io/cozinha.html?loja=aterrisse&amp;demo=1"><b>Cozinha</b><span>Fila do que preparar</span></a>
+    <a href="https://rmd-pedesul.github.io/entregador.html?loja=aterrisse&amp;demo=1"><b>Entregador</b><span>Entregas no celular</span></a>
+    <a href="https://rmd-pedesul.github.io/videos/pedesul_video1_donos_de_loja.mp4"><b>Vídeo de 1 minuto</b><span>O Pede Sul explicado</span></a>
+  </div>
+</div></section>
+
+<section class="faixa" id="contato"><div class="contato">
+  <span class="eti">Fale com a RMD</span>
+  <h2>Garanta uma das 5 vagas</h2>
+  <p class="fraco">Chame no WhatsApp. Cadastramos o seu cardápio e você testa o primeiro mês sem pagar.</p>
+  <span class="fone">(79) 98865-3766</span>
+  <a class="bt cheio" href="https://wa.me/5579988653766?text=Ol%C3%A1!%20Quero%20saber%20do%20Pede%20Sul%20para%20o%20meu%20restaurante.">Chamar no WhatsApp</a>
+</div></section>
+
+<footer>Pede Sul · RMD Delivery · Aracaju, Sergipe</footer>
+
+<script>
+(function () {
+  var r = document.getElementById("fat");
+  function reais(v) { return v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 }); }
+  function calc() {
+    var f = Number(r.value);
+    var ifood = f * 0.152 + (f > 1800 ? 110 : 0);
+    var aiq = f * 0.1499 + (f > 1500 ? 89.9 : 0);
+    var nos = 219.9;
+    var max = Math.max(ifood, aiq, nos);
+    document.getElementById("fatTxt").textContent = reais(f);
+    [["Ifood", ifood], ["Aiq", aiq], ["Nos", nos]].forEach(function (x) {
+      document.getElementById("v" + x[0]).textContent = reais(x[1]) + "/mês";
+      document.getElementById("b" + x[0]).style.width = Math.max(3, x[1] / max * 100) + "%";
+    });
+    var eco = ifood - nos;
+    document.getElementById("eco").textContent = eco > 0 ? reais(eco) + " por mês" : "Com esse valor, comece pelo Pague por Pedido";
+    document.getElementById("ecoAno").textContent = eco > 0 ? "São " + reais(eco * 12) + " em um ano." : "";
+  }
+  r.addEventListener("input", calc);
+  calc();
+})();
+</script>
+</body>
+</html>

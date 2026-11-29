@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b5a62">
+<meta name="description" content="Um app de delivery com o nome, a logo e o endereço do seu restaurante. Aluguel mensal ou compra, sem comissão.">
+<meta property="og:title" content="Delivery Próprio RMD">
+<meta property="og:description" content="Um app de delivery com o nome, a logo e o endereço do seu restaurante. Aluguel mensal ou compra, sem comissão.">
+<meta property="og:image" content="https://rmd-pedesul.github.io/assets/marca/selo_256.png">
+<meta property="og:url" content="https://rmd-pedesul.github.io/delivery-proprio.html">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/marca/icone_32.png"><link rel="apple-touch-icon" href="assets/marca/icone_180.png">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Delivery Próprio RMD</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: página de venda do app com a marca do restaurante. A ideia visual é a "placa da loja": o nome do restaurante em destaque, num fundo claro de papel, com o azul-petróleo da RMD. Faixas largas, conteúdo em 1040px. */
+:root {
+  --bg: #f6f4ef; --bg-2: #ebe7dd; --sup: #ffffff; --tx: #14232c; --tx2: #55636b; --linha: #d8d2c4;
+  --pet: #0b5a62; --pet-claro: #0e7c86; --pet-fundo: #dcefee; --brasa: #c94a1d; --brasa-fundo: #fbe7dc; --ok: #1f8a4c; --ok-fundo: #e2f3e8;
+  --f-titulo: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-texto: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0e1a1f; --bg-2: #13242a; --sup: #172c33; --tx: #eef0ec; --tx2: #a3b1b4; --linha: #27404a;
+  --pet: #49c4cd; --pet-claro: #6fd6dd; --pet-fundo: #123a40; --brasa: #ff8659; --brasa-fundo: #3a2218; --ok: #4ccf7e; --ok-fundo: #12321f; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0e1a1f; --bg-2: #13242a; --sup: #172c33; --tx: #eef0ec; --tx2: #a3b1b4; --linha: #27404a;
+  --pet: #49c4cd; --pet-claro: #6fd6dd; --pet-fundo: #123a40; --brasa: #ff8659; --brasa-fundo: #3a2218; --ok: #4ccf7e; --ok-fundo: #12321f; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--tx); font-family: var(--f-texto); font-size: 16px; line-height: 1.6; }
+.faixa { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 56px; }
+.faixa > div { max-width: 1040px; margin: 0 auto; display: grid; gap: 22px; min-width: 0; }
+.faixa.alt { background: var(--bg-2); }
+h1, h2, h3 { font-family: var(--f-titulo); line-height: 1.1; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(36px, 7vw, 62px); font-weight: 800; }
+h2 { font-size: clamp(27px, 4.5vw, 40px); font-weight: 800; }
+h3 { font-size: 20px; font-weight: 600; }
+p { margin: 0; max-width: 62ch; }
+.eti { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; color: var(--brasa); }
+.fraco { color: var(--tx2); }
+.topo > div { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; gap: 36px; }
+@media (max-width: 820px) { .topo > div { grid-template-columns: minmax(0, 1fr); } }
+.texto-topo { display: grid; gap: 18px; min-width: 0; }
+.rmd { font-weight: 700; font-size: 14px; color: var(--pet); letter-spacing: .02em; }
+.nome-loja { color: var(--pet); }
+/* celular desenhado com a placa da loja, troca o nome dos exemplos */
+.celular { justify-self: center; width: min(280px, 100%); aspect-ratio: 9 / 17; border-radius: 34px; background: var(--tx); padding: 10px; }
+.tela { height: 100%; border-radius: 26px; background: var(--sup); display: grid; grid-template-rows: auto 1fr auto; overflow: hidden; }
+.tela .cab { background: var(--pet); color: var(--sup); padding: 22px 16px 16px; display: grid; gap: 8px; justify-items: center; text-align: center; }
+.tela .logo { width: 64px; height: 64px; border-radius: 18px; background: var(--brasa); color: #fff; display: grid; place-items: center; font-family: var(--f-titulo); font-weight: 800; font-size: 28px; }
+.tela .nm { font-family: var(--f-titulo); font-weight: 800; font-size: 21px; line-height: 1.1; }
+.tela .itens { padding: 14px; display: grid; gap: 10px; align-content: start; }
+.tela .it { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; border-bottom: 1px dashed var(--linha); padding-bottom: 8px; color: var(--tx); }
+.tela .it b { font-variant-numeric: tabular-nums; }
+.tela .pedir { margin: 14px; border-radius: 12px; background: var(--brasa); color: #fff; text-align: center; font-weight: 700; padding: 12px; }
+.botoes { display: flex; flex-wrap: wrap; gap: 12px; }
+.bt { display: inline-block; font-weight: 700; text-decoration: none; border-radius: 12px; padding: 14px 20px; font-size: 16px; border: 0; font-family: inherit; cursor: pointer; }
+.bt.cheio { background: var(--brasa); color: #fff; }
+.bt.borda { border: 2px solid var(--linha); color: var(--tx); background: transparent; }
+.bt:focus-visible { outline: 3px solid var(--pet); outline-offset: 2px; }
+/* diferenças */
+.dif { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 22px 28px; }
+.dif div { display: grid; gap: 6px; align-content: start; }
+.dif h3::before { content: ""; display: block; width: 28px; height: 4px; border-radius: 2px; background: var(--brasa); margin-bottom: 10px; }
+.quadro { overflow-x: auto; border: 1px solid var(--linha); border-radius: 16px; background: var(--sup); }
+table { border-collapse: collapse; width: 100%; min-width: 680px; font-size: 15px; }
+th, td { padding: 12px 14px; border-bottom: 1px solid var(--linha); text-align: left; vertical-align: top; }
+th { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--tx2); background: var(--bg); }
+th.nos { color: var(--pet); }
+td.nos { background: var(--pet-fundo); font-weight: 600; }
+tr:last-child td { border-bottom: 0; }
+/* exemplos */
+.exemplos { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.exemplos a { background: var(--sup); border: 1px solid var(--linha); border-radius: 16px; padding: 18px; color: var(--tx); text-decoration: none; display: grid; gap: 4px; }
+.exemplos a b { font-family: var(--f-titulo); font-size: 22px; color: var(--pet); }
+.exemplos a span { color: var(--tx2); font-size: 14px; word-break: break-word; }
+.exemplos a:hover, .exemplos a:focus-visible { border-color: var(--pet); outline: none; }
+/* escolha aluguel x compra */
+.troca { display: inline-flex; background: var(--sup); border: 1px solid var(--linha); border-radius: 14px; padding: 4px; gap: 4px; justify-self: start; }
+.troca button { font: inherit; font-weight: 700; border: 0; border-radius: 10px; padding: 10px 18px; background: transparent; color: var(--tx2); cursor: pointer; }
+.troca button[aria-pressed="true"] { background: var(--pet); color: var(--sup); }
+.troca button:focus-visible { outline: 3px solid var(--brasa); outline-offset: 1px; }
+.planos { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.plano { background: var(--sup); border: 1px solid var(--linha); border-radius: 16px; padding: 20px; display: grid; gap: 10px; align-content: start; }
+.plano.dest { border: 2px solid var(--brasa); }
+.plano .p { font-family: var(--f-titulo); font-size: 32px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--tx); }
+.plano .p small { font-size: 15px; color: var(--tx2); font-weight: 600; }
+.plano ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 15px; }
+.selo { justify-self: start; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 99px; background: var(--brasa); color: #fff; }
+.promo { border-radius: 16px; padding: 18px 20px; background: var(--brasa-fundo); border: 1px solid var(--brasa); display: grid; gap: 4px; }
+.promo b { color: var(--brasa); }
+/* calculadora */
+.calc { background: var(--sup); border: 1px solid var(--linha); border-radius: 20px; padding: clamp(18px, 4vw, 32px); display: grid; gap: 18px; }
+.calc label { font-weight: 600; display: grid; gap: 10px; }
+.calc output { font-family: var(--f-titulo); font-size: 36px; font-weight: 800; color: var(--pet); font-variant-numeric: tabular-nums; }
+input[type=range] { width: 100%; accent-color: var(--brasa); height: 32px; }
+.res { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.res div { border-radius: 14px; padding: 14px; background: var(--bg); display: grid; gap: 2px; }
+.res b { font-family: var(--f-titulo); font-size: 26px; font-variant-numeric: tabular-nums; }
+.res .verde { background: var(--ok-fundo); }
+.res .verde b { color: var(--ok); }
+.miudo { font-size: 13px; color: var(--tx2); }
+.duvida { display: grid; gap: 4px; padding-block: 14px; border-bottom: 1px solid var(--linha); }
+.duvida b { font-size: 17px; }
+.contato { display: grid; gap: 14px; justify-items: start; }
+.fone { font-family: var(--f-titulo); font-size: clamp(28px, 6vw, 40px); font-weight: 800; user-select: all; }
+footer { padding-block: 28px; text-align: center; color: var(--tx2); font-size: 13px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+</style>
+</head>
+<body>
+<header class="faixa topo"><div>
+  <div class="texto-topo">
+    <span class="rmd">RMD Delivery · Aracaju, Sergipe</span>
+    <h1>Um app de delivery com o nome <span class="nome-loja">do seu restaurante.</span></h1>
+    <p class="fraco" style="font-size:19px">Seu nome, sua logo, seu endereço na internet. O cliente pede direto para você, nenhum concorrente aparece do lado e não existe comissão por pedido.</p>
+    <div class="botoes">
+      <a class="bt cheio" href="#planos">Ver aluguel e compra</a>
+      <a class="bt borda" href="#exemplos">Ver restaurantes usando</a>
+    </div>
+  </div>
+  <div class="celular" aria-hidden="true"><div class="tela">
+    <div class="cab"><div class="logo" id="logoEx">S</div><div class="nm" id="nomeEx">Seu Restaurante</div><span style="font-size:13px;opacity:.85">Aberto · entrega em 40 min</span></div>
+    <div class="itens">
+      <div class="it"><span>Hambúrguer da casa</span><b>R$ 29,90</b></div>
+      <div class="it"><span>Moqueca para 2</span><b>R$ 89,00</b></div>
+      <div class="it"><span>Açaí 500 ml</span><b>R$ 18,00</b></div>
+      <div class="it"><span>Suco de mangaba</span><b>R$ 9,00</b></div>
+    </div>
+    <div class="pedir">Fazer pedido</div>
+  </div></div>
+</div></header>
+
+<section class="faixa alt"><div>
+  <span class="eti">Por que ter o seu</span>
+  <h2>O que muda quando o app é só seu</h2>
+  <div class="dif">
+    <div><h3>Sua marca na tela</h3><p class="fraco">Nome, logo e cores do restaurante, com o ícone na tela do celular do cliente, como um app.</p></div>
+    <div><h3>Sem concorrente do lado</h3><p class="fraco">No iFood e no Pede Sul o cliente vê outras lojas. No seu app ele só vê você.</p></div>
+    <div><h3>O cliente é seu</h3><p class="fraco">Nome e telefone de quem pede ficam com você, para avisar de promoção e chamar de volta.</p></div>
+    <div><h3>Zero comissão</h3><p class="fraco">Valor fixo por mês ou compra única. Vender mais não aumenta o que você paga.</p></div>
+    <div><h3>Sistema completo</h3><p class="fraco">Cardápio com QR Code, entrega e retirada, cozinha, entregadores no celular, caixa, mesas, clientes e relatórios.</p></div>
+    <div><h3>Sem loja de aplicativos</h3><p class="fraco">Abre pelo link e o cliente coloca o ícone na tela. Funciona em Android e iPhone, sem baixar nada.</p></div>
+  </div>
+</div></section>
+
+<section class="faixa" id="exemplos"><div>
+  <span class="eti">Já funcionando</span>
+  <h2>Restaurantes com app próprio feito pela RMD</h2>
+  <div class="exemplos">
+    <a href="https://rmd-aterrisse.github.io/"><b>Aterrisse</b><span>rmd-aterrisse.github.io</span></a>
+    <a href="https://rmd-litoral.github.io/"><b>Litoral</b><span>rmd-litoral.github.io</span></a>
+  </div>
+  <p class="miudo">Toque para abrir o cardápio de verdade de cada um. Não faça pedido de teste: ele chega na loja.</p>
+</div></section>
+
+<section class="faixa alt"><div>
+  <span class="eti">Comparação</span>
+  <h2>Qual caminho combina com você</h2>
+  <div class="quadro"><table>
+    <thead><tr><th></th><th>iFood</th><th>Pede Sul</th><th class="nos">Próprio · aluguel</th><th class="nos">Próprio · compra</th></tr></thead>
+    <tbody>
+      <tr><td>Nome no app</td><td>iFood</td><td>Pede Sul</td><td class="nos">O seu</td><td class="nos">O seu</td></tr>
+      <tr><td>Concorrentes na mesma tela</td><td>Sim</td><td>Sim, os da região</td><td class="nos">Não</td><td class="nos">Não</td></tr>
+      <tr><td>Comissão por pedido</td><td>12% a 23% + 3,2%</td><td>Nenhuma</td><td class="nos">Nenhuma</td><td class="nos">Nenhuma</td></tr>
+      <tr><td>Quanto paga</td><td>% de tudo + R$ 110 a 150/mês</td><td>R$ 69,90 a 219,90/mês</td><td class="nos">R$ 149,90 a 349,90/mês</td><td class="nos">R$ 8.900 uma vez + R$ 99/mês a partir do 2º ano</td></tr>
+      <tr><td>Traz cliente novo</td><td>Sim, muitos</td><td>Sim, pela vitrine</td><td class="nos">Seu QR Code, Instagram e Status</td><td class="nos">Seu QR Code, Instagram e Status</td></tr>
+      <tr><td>Melhor para</td><td>Aparecer para quem não te conhece</td><td>Quem quer gastar pouco</td><td class="nos">Marca forte, clientes fiéis</td><td class="nos">Quem quer o sistema para sempre</td></tr>
+    </tbody>
+  </table></div>
+  <p class="miudo">Valores do iFood divulgados em 2026 (Plano Básico e Plano Entrega); podem mudar.</p>
+</div></section>
+
+<section class="faixa" id="planos"><div>
+  <span class="eti">Preços</span>
+  <h2>Alugue ou compre</h2>
+  <div class="troca" role="group" aria-label="Escolher aluguel ou compra">
+    <button type="button" id="btAluguel" aria-pressed="true">Aluguel mensal</button>
+    <button type="button" id="btCompra" aria-pressed="false">Compra</button>
+  </div>
+
+  <div id="painelAluguel" class="planos">
+    <div class="plano"><h3>Próprio Essencial</h3><div class="p">R$ 149,90 <small>/mês</small></div><ul><li>App com seu nome, logo e endereço</li><li>Cardápio com QR Code e link</li><li>Entrega, retirada e mesa</li><li>Pix direto na sua conta</li><li>Post do dia para o Status</li></ul></div>
+    <div class="plano dest"><span class="selo">Mais escolhido</span><h3>Próprio Profissional</h3><div class="p">R$ 249,90 <small>/mês</small></div><ul><li>Tudo do Essencial</li><li>Seus entregadores no celular, com Maps e Waze</li><li>Tela da cozinha e comanda impressa</li><li>Caixa completo</li><li>Suporte pelo WhatsApp</li></ul></div>
+    <div class="plano"><h3>Próprio Completo</h3><div class="p">R$ 349,90 <small>/mês</small></div><ul><li>Tudo do Profissional</li><li>Mesas e garçom</li><li>Cadastro de clientes e relatórios</li><li>Motoboy parceiro da RMD (R$ 1,50 por chamado)</li><li>Suporte prioritário</li></ul></div>
+  </div>
+
+  <div id="painelCompra" class="planos" hidden>
+    <div class="plano dest"><span class="selo">À vista</span><h3>Compra do sistema</h3><div class="p">R$ 8.900</div><ul><li>Tudo do Próprio Completo, com a sua marca, sem prazo para acabar</li><li>Implantação e cardápio cadastrado</li><li>12 meses de nuvem, atualizações e suporte incluídos</li></ul></div>
+    <div class="plano"><h3>Compra parcelada</h3><div class="p">12 × R$ 849</div><ul><li>O mesmo da compra à vista</li><li>Total de R$ 10.188</li></ul></div>
+    <div class="plano"><h3>A partir do 2º ano</h3><div class="p">R$ 99 <small>/mês</small></div><ul><li>Nuvem onde ficam pedidos e cardápio</li><li>Atualizações e correções</li><li>Suporte pelo WhatsApp</li></ul></div>
+  </div>
+
+  <p class="fraco" id="notaAluguel">Implantação: R$ 497, uma vez (endereço próprio, logo, cores, ícone, cardápio cadastrado e QR Codes). Pagando o ano, paga 10 meses e usa 12. Sem fidelidade no plano mensal.</p>
+  <p class="fraco" id="notaCompra" hidden>Um aplicativo feito sob encomenda numa empresa de software costuma passar de R$ 120 mil. Aqui você recebe um sistema pronto, testado e já em uso em Aracaju.</p>
+  <div class="promo"><span><b>Lançamento:</b> quem fechar o Delivery Próprio até 31/01/2027 não paga a implantação, e o primeiro mês do aluguel é grátis.</span></div>
+</div></section>
+
+<section class="faixa alt"><div>
+  <span class="eti">Faça a conta</span>
+  <h2>Quanto fica com você no fim do mês</h2>
+  <div class="calc">
+    <label for="fat">Quanto o seu delivery vende por mês
+      <output id="fatTxt" for="fat">R$ 20.000</output>
+      <input type="range" id="fat" min="3000" max="80000" step="1000" value="20000">
+    </label>
+    <div class="res" aria-live="polite">
+      <div><span>Taxas no iFood (loja entrega)</span><b id="rIfood"></b></div>
+      <div><span>Próprio Completo</span><b id="rNos">R$ 350</b></div>
+      <div class="verde"><span>Você economiza por ano</span><b id="rAno"></b></div>
+      <div><span>A compra se paga em</span><b id="rPaga"></b></div>
+    </div>
+    <p class="miudo">iFood Plano Básico: 12% + 3,2% no pagamento pelo app + R$ 110/mês, valores divulgados em 2026. A conta da compra usa a economia em relação ao iFood.</p>
+  </div>
+</div></section>
+
+<section class="faixa"><div>
+  <span class="eti">Dúvidas</span>
+  <h2>Perguntas que todo dono faz</h2>
+  <div>
+    <div class="duvida"><b>Posso continuar no iFood?</b><span class="fraco">Pode. O iFood traz cliente novo; o seu app guarda o cliente que já te conhece, sem pagar comissão de novo a cada pedido.</span></div>
+    <div class="duvida"><b>Como o cliente recebe o app?</b><span class="fraco">Pelo link e pelo QR Code. Ele abre e coloca o ícone na tela do celular. Não precisa baixar na loja de aplicativos.</span></div>
+    <div class="duvida"><b>E o pagamento?</b><span class="fraco">Pix com QR Code direto na sua conta, sem taxa da RMD, ou pagamento na entrega. A loja confere o Pix na hora; cartão online automático ainda não tem.</span></div>
+    <div class="duvida"><b>Quanto tempo para ficar pronto?</b><span class="fraco">Com a logo e o cardápio em mãos, a RMD monta e combina a data de estreia com você.</span></div>
+    <div class="duvida"><b>Qual a diferença entre alugar e comprar?</b><span class="fraco">No aluguel você paga por mês e pode parar quando quiser. Na compra você paga uma vez e o sistema com a sua marca é seu, sem prazo; a partir do 2º ano fica só a manutenção de R$ 99/mês.</span></div>
+  </div>
+</div></section>
+
+<section class="faixa alt" id="contato"><div class="contato">
+  <span class="eti">Fale com a RMD</span>
+  <h2>Vamos montar o seu</h2>
+  <p class="fraco">Mande a sua logo e o seu cardápio pelo WhatsApp e veja como fica o seu app.</p>
+  <span class="fone">(79) 98865-3766</span>
+  <a class="bt cheio" href="https://wa.me/5579988653766?text=Ol%C3%A1!%20Quero%20um%20delivery%20pr%C3%B3prio%20com%20o%20nome%20do%20meu%20restaurante.">Chamar no WhatsApp</a>
+</div></section>
+
+<footer>RMD Delivery · Aracaju, Sergipe</footer>
+
+<script>
+(function () {
+  // Troca o nome do celular de exemplo, para o dono imaginar o dele.
+  var nomes = [["S", "Seu Restaurante"], ["B", "Bar do Zé"], ["C", "Cantinho da Orla"], ["P", "Pizzaria da Praça"]], i = 0;
+  var reduz = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduz) setInterval(function () { i = (i + 1) % nomes.length; document.getElementById("logoEx").textContent = nomes[i][0]; document.getElementById("nomeEx").textContent = nomes[i][1]; }, 2600);
+
+  var bA = document.getElementById("btAluguel"), bC = document.getElementById("btCompra");
+  function mostrar(compra) {
+    bA.setAttribute("aria-pressed", String(!compra)); bC.setAttribute("aria-pressed", String(compra));
+    document.getElementById("painelAluguel").hidden = compra; document.getElementById("notaAluguel").hidden = compra;
+    document.getElementById("painelCompra").hidden = !compra; document.getElementById("notaCompra").hidden = !compra;
+  }
+  bA.addEventListener("click", function () { mostrar(false); });
+  bC.addEventListener("click", function () { mostrar(true); });
+
+  var r = document.getElementById("fat");
+  function reais(v) { return v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 }); }
+  function calc() {
+    var f = Number(r.value), ifood = f * 0.152 + 110, nos = 349.9, eco = ifood - nos;
+    document.getElementById("fatTxt").textContent = reais(f);
+    document.getElementById("rIfood").textContent = reais(ifood) + "/mês";
+    document.getElementById("rNos").textContent = reais(nos) + "/mês";
+    document.getElementById("rAno").textContent = eco > 0 ? reais(eco * 12) : "Comece pelo Pede Sul";
+    // No 1º ano a compra já inclui a nuvem; a compra se paga com o que deixa de ir para o iFood.
+    var meses = Math.ceil(8900 / ifood);
+    document.getElementById("rPaga").textContent = meses + (meses === 1 ? " mês" : " meses");
+  }
+  r.addEventListener("input", calc);
+  calc();
+})();
+</script>
+</body>
+</html>
